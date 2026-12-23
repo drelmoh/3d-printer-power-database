@@ -1,0 +1,12 @@
+# Two Trees
+
+[All companies](../COMPANIES.md)
+
+| Printer | Average power (PLA) | Type | Other materials | Bed | Power sources | Listed in |
+|---|---|---|---|---|---|---|
+| Bluer | ~105 W | Estimate |  | 230 x 230 mm | [Estimated from bed size](../METHOD.md#estimates) | [Marlin configuration](https://github.com/MarlinFirmware/Configurations/tree/1056533cd1fbeb71f13e3539362d188b52a12c36/config/examples/Two%20Trees/BlueR/BlueR%20V1)<br>[Cura definition](https://github.com/Ultimaker/Cura/blob/8169ee22b0a4a6d7b9c740586c6d35ada726cca4/resources/definitions/two_trees_bluer.def.json) |
+| Bluer Plus | ~140 W | Estimate |  | 300 x 300 mm | [Estimated from bed size](../METHOD.md#estimates) | [Marlin configuration](https://github.com/MarlinFirmware/Configurations/tree/1056533cd1fbeb71f13e3539362d188b52a12c36/config/examples/Two%20Trees/BlueR%20Plus)<br>[Cura definition](https://github.com/Ultimaker/Cura/blob/8169ee22b0a4a6d7b9c740586c6d35ada726cca4/resources/definitions/two_trees_bluerplus.def.json) |
+| Sapphire Plus | ~140 W | Estimate |  | 300 x 300 mm | [Estimated from bed size](../METHOD.md#estimates) | [Marlin configuration](https://github.com/MarlinFirmware/Configurations/tree/1056533cd1fbeb71f13e3539362d188b52a12c36/config/examples/Two%20Trees/Sapphire%20Plus/Sapphire%20Plus%20V2.1)<br>[Cura definition](https://github.com/Ultimaker/Cura/blob/8169ee22b0a4a6d7b9c740586c6d35ada726cca4/resources/definitions/two_trees_sapphireplus.def.json) |
+| Sapphire Pro | ~100 W | Estimate |  | 220 x 220 mm | [Estimated from bed size](../METHOD.md#estimates) | [Marlin configuration](https://github.com/MarlinFirmware/Configurations/tree/1056533cd1fbeb71f13e3539362d188b52a12c36/config/examples/Two%20Trees/Sapphire%20Pro)<br>[Cura definition](https://github.com/Ultimaker/Cura/blob/8169ee22b0a4a6d7b9c740586c6d35ada726cca4/resources/definitions/two_trees_sapphirepro.def.json) |
+| SK1 | ~115 W | Estimate |  | 256 x 256 mm | [Estimated from bed size](../METHOD.md#estimates) | [OrcaSlicer profile](https://github.com/SoftFever/OrcaSlicer/blob/c59fa83fc86e6d67284565c9e4c844ce3b685d20/resources/profiles/TwoTrees.json) |
+| SP-5 | ~145 W | Estimate |  | 310 x 310 mm | [Estimated from bed size](../METHOD.md#estimates) | [Marlin configuration](https://github.com/MarlinFirmware/Configurations/tree/1056533cd1fbeb71f13e3539362d188b52a12c36/config/examples/Two%20Trees/SP-5_V3)<br>[OrcaSlicer profile](https://github.com/SoftFever/OrcaSlicer/blob/c59fa83fc86e6d67284565c9e4c844ce3b685d20/resources/profiles/TwoTrees.json) |
