@@ -5,6 +5,7 @@ The average power each 3D printer uses while printing, organized by company, wit
 - **[Browse by company](COMPANIES.md)**
 - [printers.csv](printers.csv) opens in Excel or Google Sheets
 - [printers.json](printers.json) is the main data file, for apps and websites
+- [printer-power.json](printer-power.json) is a small version of the data that loads fast in web pages
 - [How the numbers were made](METHOD.md)
 
 ## What the types mean
@@ -26,4 +27,4 @@ Averages are for PLA where the source says so. Hotter materials like ABS use mor
 1. Plug the printer into a power meter and print for at least an hour.
 2. Divide the kWh used by the hours, then multiply by 1000. That gives the average watts.
 3. Add it to that printer's `readings` in `printers.json` with a link, and update `average_watts` and `confidence`.
-4. Run `python3 build.py` to rebuild the CSV and the company pages.
+4. Run `python3 build.py` to rebuild the CSV, the small data file and the company pages.

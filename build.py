@@ -12,6 +12,7 @@ LABELS = {
     "estimate": "Estimate",
     "unknown": "Unknown",
 }
+RANK = {"official": 0, "measured": 1, "secondhand": 2}
 
 
 def slug(name):
@@ -129,6 +130,41 @@ def main():
                 p["confidence"], other_materials(p), x, y, p["height_mm"] or "", p["round_bed"], p["basis"],
                 " ; ".join(dict.fromkeys(urls)), " ; ".join(s["url"] for s in p["listed_in"]),
             ])
+
+    write_compact(printers)
+
+
+def write_compact(printers):
+    sources, rows = [], []
+    for p in printers:
+        if p["average_watts"] is None:
+            continue
+        main_reading = next(
+            (r for r in p["readings"] if r["type"] == p["confidence"] and r["material"] in ("PLA", "not stated")), None
+        )
+        url = main_reading["url"] if main_reading else ""
+        if url and url not in sources:
+            sources.append(url)
+        others = {}
+        for r in p["readings"]:
+            if r["material"] in ("PLA", "not stated"):
+                continue
+            if r["url"] not in sources:
+                sources.append(r["url"])
+            best = others.get(r["material"])
+            if best is None or RANK[r["type"]] < RANK[best[1]]:
+                others[r["material"]] = [round(r["watts"]), r["type"], sources.index(r["url"])]
+        material = "" if main_reading and main_reading["material"] == "not stated" else "PLA"
+        rows.append([
+            p["company"], p["model"], p["average_watts"], p["confidence"], material,
+            sources.index(url) if url else -1,
+            0 if p["confidence"] != "estimate" or p["basis"] == "Estimated from bed size" else 1,
+            others,
+        ])
+    compact = {"version": 1, "sources": sources, "printers": rows}
+    (ROOT / "printer-power.json").write_text(
+        json.dumps(compact, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+    )
 
 
 if __name__ == "__main__":
